@@ -1,3 +1,58 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "onboarding1",
+      "description": "A person using a smartphone to book a service, with scrap items in the background.",
+      "imageUrl": "https://images.unsplash.com/photo-1746005847012-9a251201fab4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzbWFydHBob25lJTIwc2NyYXB8ZW58MHx8fHwxNzYyMzQ1Nzc4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "smartphone scrap"
+    },
+    {
+      "id": "onboarding2",
+      "description": "A friendly collector in a small truck, waving from the driver's seat.",
+      "imageUrl": "https://images.unsplash.com/photo-1607535882326-e3bd656233b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwaWNrdXAlMjB0cnVja3xlbnwwfHx8fDE3NjIzMTM5NTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pickup truck"
+    },
+    {
+      "id": "onboarding3",
+      "description": "A digital wallet interface showing a successful transaction, with a green, eco-friendly theme.",
+      "imageUrl": "https://images.unsplash.com/photo-1509017174183-0b7e0278f1ec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkaWdpdGFsJTIwcGF5bWVudHxlbnwwfHx8fDE3NjIzNDU3Nzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "digital payment"
+    },
+    {
+      "id": "metal_scrap",
+      "description": "A pile of assorted metal scrap, including pipes and sheets.",
+      "imageUrl": "https://images.unsplash.com/photo-1617303331806-3d6b58e03241?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtZXRhbCUyMHNjcmFwfGVufDB8fHx8MTc2MjI1MTUwOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "metal scrap"
+    },
+    {
+      "id": "plastic_bottles",
+      "description": "A collection of colorful plastic bottles ready for recycling.",
+      "imageUrl": "https://images.unsplash.com/photo-1731342484101-c91e0cc1971f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwbGFzdGljJTIwYm90dGxlc3xlbnwwfHx8fDE3NjIyNzE1MTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "plastic bottles"
+    },
+    {
+      "id": "cardboard_boxes",
+      "description": "Neatly stacked cardboard boxes.",
+      "imageUrl": "https://images.unsplash.com/photo-1556227996-370b60576b84?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjYXJkYm9hcmQlMjBib3hlc3xlbnwwfHx8fDE3NjIyOTE3MjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cardboard boxes"
+    },
+    {
+      "id": "ewaste",
+      "description": "A pile of old electronic devices, like keyboards, mice, and circuit boards.",
+      "imageUrl": "https://images.unsplash.com/photo-1603732551681-2e91159b9dc2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxlbGVjdHJvbmljJTIwd2FzdGV8ZW58MHx8fHwxNzYyMjkxNzI1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "electronic waste"
+    },
+    {
+      "id": "map_tracking",
+      "description": "A stylized map showing a route and a pin for a location.",
+      "imageUrl": "https://images.unsplash.com/photo-1687552627668-6b9fa2edb60e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtYXAlMjByb3V0ZXxlbnwwfHx8fDE3NjIzNDU3NjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "map route"
+    },
+    {
+      "id": "user_avatar",
+      "description": "A generic avatar for a user profile.",
+      "imageUrl": "https://images.unsplash.com/photo-1623582854588-d60de57fa33f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwZXJzb24lMjBhdmF0YXJ8ZW58MHx8fHwxNzYyMzAwNjUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person avatar"
+    }
+  ]
 }
