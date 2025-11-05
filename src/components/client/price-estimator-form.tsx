@@ -66,24 +66,24 @@ export function PriceEstimatorForm() {
   const defaultImage = PlaceHolderImages.find(p => p.id === 'metal_scrap');
 
   return (
-    <div className="grid md:grid-cols-2 gap-8">
-      <Card className="shadow-lg">
+    <div className="grid md:grid-cols-1 gap-6">
+      <Card className="w-full shadow-none border-none">
         <CardHeader>
-          <CardTitle className="font-headline text-2xl">AI Price Estimator</CardTitle>
+          <CardTitle className="font-headline text-xl">AI Price Estimator</CardTitle>
           <CardDescription>Get an instant price estimate for your scrap material.</CardDescription>
         </CardHeader>
         <form ref={formRef} action={formAction}>
             <input type="hidden" name="photoDataUri" value={preview || ''} />
-          <CardContent className="space-y-6">
+          <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="photo">Upload Scrap Photo</Label>
                <div className="relative w-full aspect-video rounded-lg border-2 border-dashed border-border flex items-center justify-center overflow-hidden">
                 {preview ? (
-                    <Image src={preview} alt="Scrap preview" layout="fill" objectFit="cover" />
+                    <Image src={preview} alt="Scrap preview" fill objectFit="cover" />
                 ) : (
-                    <div className="text-center text-muted-foreground">
+                    <div className="text-center text-muted-foreground p-4">
                         <Paperclip className="mx-auto h-8 w-8" />
-                        <p>Click to upload a photo</p>
+                        <p className="text-sm mt-2">Click to upload photo</p>
                     </div>
                 )}
                  <Input id="photo" name="photo" type="file" className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onChange={handleFileChange} accept="image/*" required/>
@@ -108,7 +108,7 @@ export function PriceEstimatorForm() {
             
             <div className="space-y-2">
                 <Label htmlFor="location">Location</Label>
-                <Input id="location" name="location" placeholder="e.g., Jammu, Srinagar" defaultValue="Jammu & Kashmir" required />
+                <Input id="location" name="location" placeholder="e.g., Jammu" defaultValue="Jammu & Kashmir" required />
             </div>
 
           </CardContent>
@@ -118,34 +118,34 @@ export function PriceEstimatorForm() {
         </form>
       </Card>
 
-      <div className="space-y-6">
-        <h3 className="font-headline text-xl font-semibold">Estimation Result</h3>
+      <div className="space-y-4">
+        <h3 className="font-headline text-lg font-semibold px-6">Estimation Result</h3>
         {state.result ? (
-            <Card className="bg-primary/5 border-primary">
+            <Card className="bg-primary/5 border-primary shadow-none border-none">
                  <CardHeader className="flex-row items-start gap-4 space-y-0">
-                    <div className="bg-primary text-primary-foreground p-3 rounded-lg">
-                        <IndianRupee className="h-6 w-6" />
+                    <div className="bg-primary text-primary-foreground p-2 rounded-lg">
+                        <IndianRupee className="h-5 w-5" />
                     </div>
                     <div>
-                        <CardTitle className="font-headline text-4xl">₹{state.result.estimatedPrice.toFixed(2)}</CardTitle>
+                        <CardTitle className="font-headline text-3xl">₹{state.result.estimatedPrice.toFixed(2)}</CardTitle>
                         <CardDescription>Estimated Scrap Value</CardDescription>
                     </div>
                 </CardHeader>
                 <CardContent>
-                    <div className="flex items-start gap-3 mt-4">
-                        <Bot className="h-5 w-5 flex-shrink-0 text-primary mt-1" />
+                    <div className="flex items-start gap-3 mt-4 p-3 bg-background/50 rounded-md">
+                        <Bot className="h-5 w-5 flex-shrink-0 text-primary mt-0.5" />
                         <div>
-                            <p className="font-semibold">AI Reasoning:</p>
+                            <p className="font-semibold text-sm">AI Reasoning:</p>
                             <p className="text-sm text-muted-foreground">{state.result.reasoning}</p>
                         </div>
                     </div>
                 </CardContent>
             </Card>
         ) : (
-            <Card className="flex flex-col items-center justify-center text-center p-8 border-dashed min-h-[200px]">
-                <Bot className="h-10 w-10 text-muted-foreground mb-4" />
-                <h4 className="font-semibold text-lg">Your result will appear here</h4>
-                <p className="text-sm text-muted-foreground mt-1">Upload a photo and fill out the form to get started.</p>
+            <Card className="flex flex-col items-center justify-center text-center p-8 border-dashed min-h-[150px] shadow-none">
+                <Bot className="h-8 w-8 text-muted-foreground mb-2" />
+                <h4 className="font-semibold">Result will appear here</h4>
+                <p className="text-sm text-muted-foreground mt-1">Upload a photo to get started.</p>
             </Card>
         )}
       </div>

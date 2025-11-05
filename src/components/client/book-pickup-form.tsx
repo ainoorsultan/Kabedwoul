@@ -60,16 +60,16 @@ export function BookPickupForm() {
   }
 
   return (
-    <Card className="w-full shadow-lg">
+    <Card className="w-full shadow-none border-none">
       <CardHeader>
-        <CardTitle className="font-headline text-2xl">Book a Scrap Pickup</CardTitle>
+        <CardTitle className="font-headline text-xl">Book a Scrap Pickup</CardTitle>
         <CardDescription>Fill in the details to schedule a doorstep pickup.</CardDescription>
       </CardHeader>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>
-          <CardContent className="space-y-6">
+          <CardContent className="space-y-4">
             <FormItem>
-              <FormLabel>Upload Scrap Photos</FormLabel>
+              <FormLabel>Upload Scrap Photos (Optional)</FormLabel>
               <FormControl>
                 <div className="relative">
                   <Input
@@ -128,7 +128,7 @@ export function BookPickupForm() {
               )}
             />
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <FormField
                 control={form.control}
                 name="pickupDate"

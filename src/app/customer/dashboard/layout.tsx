@@ -1,10 +1,6 @@
+'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import {
-  SidebarMenu,
-  SidebarMenuItem,
-  SidebarMenuButton,
-} from '@/components/ui/sidebar';
 import {
   Calculator,
   History,
@@ -12,34 +8,29 @@ import {
   Map,
 } from 'lucide-react';
 import DashboardLayout from '@/app/dashboard/layout';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 const customerNavItems = [
-  { href: '/customer/dashboard', icon: <PackagePlus />, label: 'Book Pickup' },
-  { href: '/customer/orders', icon: <History />, label: 'My Orders' },
-  { href: '/customer/price-estimator', icon: <Calculator />, label: 'Price Estimator' },
-  { href: '/customer/tracking', icon: <Map />, label: 'Track Order' },
+  { href: '/customer/dashboard', icon: <PackagePlus className="w-5 h-5"/>, label: 'Book' },
+  { href: '/customer/orders', icon: <History className="w-5 h-5"/>, label: 'Orders' },
+  { href: '/customer/price-estimator', icon: <Calculator className="w-5 h-5"/>, label: 'Estimate' },
+  { href: '/customer/tracking', icon: <Map className="w-5 h-5"/>, label: 'Track' },
 ];
 
 function CustomerNav() {
     const pathname = usePathname();
     return (
-        <SidebarMenu>
-            <SidebarMenuItem className="font-semibold text-sm text-sidebar-foreground/70 px-2 mb-2">Customer</SidebarMenuItem>
+        <div className="grid grid-cols-4 items-center justify-around bg-card p-2">
             {customerNavItems.map((item) => (
-              <SidebarMenuItem key={item.href}>
-                <SidebarMenuButton
-                  asChild
-                  isActive={pathname === item.href}
-                  tooltip={{ children: item.label }}
-                >
-                  <Link href={item.href}>
+              <Link href={item.href} key={item.href}>
+                 <Button variant="ghost" className={cn("flex flex-col items-center h-auto w-full", pathname === item.href ? "text-primary" : "text-muted-foreground")}>
                     {item.icon}
-                    <span>{item.label}</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
+                    <span className="text-xs mt-1">{item.label}</span>
+                </Button>
+              </Link>
             ))}
-        </SidebarMenu>
+        </div>
     );
 }
 

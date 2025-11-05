@@ -63,24 +63,24 @@ export function FraudDetectorForm() {
   const defaultImage = PlaceHolderImages.find(p => p.id === 'ewaste');
 
   return (
-    <div className="grid md:grid-cols-2 gap-8">
-      <Card className="shadow-lg">
+    <div className="grid md:grid-cols-1 gap-6">
+       <Card className="w-full shadow-none border-none">
         <CardHeader>
-          <CardTitle className="font-headline text-2xl">AI Fraud Detection</CardTitle>
+          <CardTitle className="font-headline text-xl">AI Fraud Detection</CardTitle>
           <CardDescription>Verify if the entered weight is consistent with the scrap photo.</CardDescription>
         </CardHeader>
         <form ref={formRef} action={formAction}>
             <input type="hidden" name="photoDataUri" value={preview || ''} />
-          <CardContent className="space-y-6">
+          <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="photo">Upload Scrap Photo</Label>
                <div className="relative w-full aspect-video rounded-lg border-2 border-dashed border-border flex items-center justify-center overflow-hidden">
                 {preview ? (
-                    <Image src={preview} alt="Scrap preview" layout="fill" objectFit="cover" />
+                    <Image src={preview} alt="Scrap preview" fill objectFit="cover" />
                 ) : (
-                    <div className="text-center text-muted-foreground">
+                    <div className="text-center text-muted-foreground p-4">
                         <Paperclip className="mx-auto h-8 w-8" />
-                        <p>Click to upload a photo</p>
+                        <p className="text-sm mt-2">Click to upload photo</p>
                     </div>
                 )}
                  <Input id="photo" name="photo" type="file" className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onChange={handleFileChange} accept="image/*" required/>
@@ -89,14 +89,14 @@ export function FraudDetectorForm() {
 
             <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                    <Label htmlFor="enteredWeight">Entered Weight (KG)</Label>
+                    <Label htmlFor="enteredWeight">Weight (KG)</Label>
                     <Input id="enteredWeight" name="enteredWeight" type="number" step="0.1" placeholder="e.g., 15.5" required />
                 </div>
                 <div className="space-y-2">
-                    <Label htmlFor="category">Scrap Category</Label>
+                    <Label htmlFor="category">Category</Label>
                     <Select name="category" required>
                         <SelectTrigger id="category">
-                        <SelectValue placeholder="Select a category" />
+                        <SelectValue placeholder="Select" />
                         </SelectTrigger>
                         <SelectContent>
                         {scrapCategories.map((cat) => (
@@ -111,7 +111,7 @@ export function FraudDetectorForm() {
             
             <div className="space-y-2">
                 <Label htmlFor="location">Location</Label>
-                <Input id="location" name="location" placeholder="e.g., Jammu, Srinagar" defaultValue="Jammu & Kashmir" required />
+                <Input id="location" name="location" placeholder="e.g., Jammu" defaultValue="Jammu & Kashmir" required />
             </div>
 
           </CardContent>
@@ -121,38 +121,38 @@ export function FraudDetectorForm() {
         </form>
       </Card>
 
-      <div className="space-y-6">
-        <h3 className="font-headline text-xl font-semibold">Verification Result</h3>
+      <div className="space-y-4">
+        <h3 className="font-headline text-lg font-semibold px-6">Verification Result</h3>
         {state.result ? (
-            <Card className={cn(state.result.isFraudulent ? "bg-destructive/10 border-destructive" : "bg-primary/5 border-primary")}>
+            <Card className={cn("shadow-none border-none", state.result.isFraudulent ? "bg-destructive/10" : "bg-primary/5")}>
                  <CardHeader className="flex-row items-start gap-4 space-y-0">
-                    <div className={cn("text-white p-3 rounded-lg", state.result.isFraudulent ? "bg-destructive" : "bg-primary")}>
-                        {state.result.isFraudulent ? <ShieldAlert className="h-6 w-6" /> : <ShieldCheck className="h-6 w-6" />}
+                    <div className={cn("text-white p-2 rounded-lg", state.result.isFraudulent ? "bg-destructive" : "bg-primary")}>
+                        {state.result.isFraudulent ? <ShieldAlert className="h-5 w-5" /> : <ShieldCheck className="h-5 w-5" />}
                     </div>
                     <div>
-                        <CardTitle className="font-headline text-2xl">{state.result.isFraudulent ? "Fraud Alert" : "Weight Verified"}</CardTitle>
-                        <CardDescription>{state.result.isFraudulent ? "Entered weight may be fraudulent." : "Weight seems consistent with the photo."}</CardDescription>
+                        <CardTitle className="font-headline text-lg">{state.result.isFraudulent ? "Fraud Alert" : "Weight Verified"}</CardTitle>
+                        <CardDescription>{state.result.isFraudulent ? "Weight may be fraudulent." : "Weight seems consistent."}</CardDescription>
                     </div>
                 </CardHeader>
                 <CardContent>
-                    <Label>Confidence Score</Label>
+                    <Label className="text-xs">Confidence Score</Label>
                     <Progress value={state.result.confidenceScore * 100} className={cn("h-2 mt-1", state.result.isFraudulent ? "[&>div]:bg-destructive" : "[&>div]:bg-primary")} />
-                    <p className="text-sm text-right text-muted-foreground mt-1">{(state.result.confidenceScore * 100).toFixed(0)}%</p>
+                    <p className="text-xs text-right text-muted-foreground mt-1">{(state.result.confidenceScore * 100).toFixed(0)}%</p>
                     
-                    <div className="flex items-start gap-3 mt-4">
-                        <Bot className="h-5 w-5 flex-shrink-0 text-foreground mt-1" />
+                    <div className="flex items-start gap-3 mt-4 p-3 bg-background/50 rounded-md">
+                        <Bot className="h-5 w-5 flex-shrink-0 text-foreground mt-0.5" />
                         <div>
-                            <p className="font-semibold">AI Reason:</p>
+                            <p className="font-semibold text-sm">AI Reason:</p>
                             <p className="text-sm text-muted-foreground">{state.result.reason}</p>
                         </div>
                     </div>
                 </CardContent>
             </Card>
         ) : (
-            <Card className="flex flex-col items-center justify-center text-center p-8 border-dashed min-h-[200px]">
-                <ShieldQuestion className="h-10 w-10 text-muted-foreground mb-4" />
-                <h4 className="font-semibold text-lg">Your result will appear here</h4>
-                <p className="text-sm text-muted-foreground mt-1">Fill out the form to verify a scrap pickup.</p>
+            <Card className="flex flex-col items-center justify-center text-center p-8 border-dashed min-h-[150px] shadow-none">
+                <ShieldQuestion className="h-8 w-8 text-muted-foreground mb-2" />
+                <h4 className="font-semibold">Result will appear here</h4>
+                <p className="text-sm text-muted-foreground mt-1">Fill the form to verify a pickup.</p>
             </Card>
         )}
       </div>
