@@ -35,7 +35,7 @@ export default function OrdersPage() {
               <TableHead>Status</TableHead>
               <TableHead>Weight (kg)</TableHead>
               <TableHead>Date</TableHead>
-              <TableHead className="text-right">Price (INR)</TableHead>
+              <TableHead className="text-right">Price (₹)</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
