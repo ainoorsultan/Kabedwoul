@@ -16,33 +16,14 @@ import {
   SidebarFooter
 } from '@/components/ui/sidebar';
 import {
-  Calculator,
-  History,
-  LayoutGrid,
-  PackagePlus,
-  ShieldCheck,
   User,
   Settings,
-  Map,
-  Wallet,
+  PackagePlus
 } from 'lucide-react';
 import { Logo } from '@/components/logo';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-
-const customerNavItems = [
-  { href: '/dashboard', icon: <PackagePlus />, label: 'Book Pickup' },
-  { href: '/dashboard/orders', icon: <History />, label: 'My Orders' },
-  { href: '/dashboard/price-estimator', icon: <Calculator />, label: 'Price Estimator' },
-  { href: '/dashboard/tracking', icon: <Map />, label: 'Track Order' },
-];
-
-const collectorNavItems = [
-    { href: '/dashboard', icon: <LayoutGrid />, label: 'Dashboard' },
-    { href: '/dashboard/fraud-detection', icon: <ShieldCheck />, label: 'Fraud Detection' },
-    { href: '/dashboard/earnings', icon: <Wallet />, label: 'Earnings' },
-];
 
 const profileNavItems = [
   { href: '/dashboard/profile', icon: <User />, label: 'Profile' },
@@ -51,12 +32,17 @@ const profileNavItems = [
 
 export default function DashboardLayout({
   children,
+  customerNav,
+  collectorNav,
 }: {
   children: React.ReactNode;
+  customerNav: React.ReactNode;
+  collectorNav: React.ReactNode;
 }) {
   const pathname = usePathname();
   const avatar = PlaceHolderImages.find((img) => img.id === 'user_avatar');
 
+  const isCollector = pathname.startsWith('/collector');
 
   return (
     <SidebarProvider>
@@ -68,38 +54,7 @@ export default function DashboardLayout({
           </div>
         </SidebarHeader>
         <SidebarContent className="p-2">
-          <SidebarMenu>
-            <SidebarMenuItem className="font-semibold text-sm text-sidebar-foreground/70 px-2 mb-2">Customer</SidebarMenuItem>
-            {customerNavItems.map((item) => (
-              <SidebarMenuItem key={item.href}>
-                <SidebarMenuButton
-                  asChild
-                  isActive={pathname === item.href}
-                  tooltip={{ children: item.label }}
-                >
-                  <Link href={item.href}>
-                    {item.icon}
-                    <span>{item.label}</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            ))}
-             <SidebarMenuItem className="font-semibold text-sm text-sidebar-foreground/70 px-2 mt-4 mb-2">Collector</SidebarMenuItem>
-             {collectorNavItems.map((item) => (
-              <SidebarMenuItem key={item.href}>
-                <SidebarMenuButton
-                  asChild
-                  isActive={pathname === item.href}
-                  tooltip={{ children: item.label }}
-                >
-                  <Link href={item.href}>
-                    {item.icon}
-                    <span>{item.label}</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
+          {isCollector ? collectorNav : customerNav}
         </SidebarContent>
         <SidebarFooter>
           <div className="border-t border-sidebar-border mt-auto">
@@ -139,7 +94,7 @@ export default function DashboardLayout({
             </SidebarTrigger>
             <div>
               <h1 className="text-lg font-semibold font-headline">
-                Hi User, ready to sell your scrap?
+                {isCollector ? 'Collector Dashboard' : 'Hi User, ready to sell your scrap?'}
               </h1>
             </div>
         </header>

@@ -72,17 +72,17 @@ export default function LandingPage() {
 
         <div className="mt-8 grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
           <Button asChild size="lg" className="h-12 text-base">
-            <Link href="/dashboard">Sell Scrap</Link>
+            <Link href="/customer/dashboard">Sell Scrap</Link>
           </Button>
           <Button asChild variant="secondary" size="lg" className="h-12 text-base">
-            <Link href="/dashboard">Collect Scrap</Link>
+            <Link href="/collector/dashboard">Collect Scrap</Link>
           </Button>
         </div>
 
         <div className="mt-12 text-center">
             <p className="text-sm text-muted-foreground">
                 Already have an account?{" "}
-                <Link href="/dashboard" className="font-semibold text-primary hover:underline">
+                <Link href="/login" className="font-semibold text-primary hover:underline">
                     Login
                 </Link>
             </p>

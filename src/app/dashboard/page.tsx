@@ -1,9 +1,7 @@
-import { BookPickupForm } from '@/components/client/book-pickup-form';
+import { redirect } from 'next/navigation';
 
 export default function DashboardPage() {
-  return (
-    <div className="max-w-4xl mx-auto">
-        <BookPickupForm />
-    </div>
-  );
+  // Redirect to customer dashboard by default.
+  // In a real app, you'd check the user's role and redirect accordingly.
+  redirect('/customer/dashboard');
 }
