@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils';
 
 const collectorNavItems = [
     { href: '/collector/dashboard', icon: <LayoutGrid className="w-5 h-5" />, label: 'Dashboard' },
-    { href: '/collector/fraud-detection', icon: <ShieldCheck className="w-5 h-5"/>, label: 'Verify' },
+    { href: '/dashboard/fraud-detection', icon: <ShieldCheck className="w-5 h-5"/>, label: 'Verify' },
     { href: '/collector/earnings', icon: <Wallet className="w-5 h-5"/>, label: 'Earnings' },
     { href: '/dashboard/profile', icon: <User className="w-5 h-5"/>, label: 'Profile' },
 ];
@@ -25,7 +25,7 @@ function CollectorNav() {
         <div className="grid grid-cols-4 items-center justify-around bg-card p-2">
             {collectorNavItems.map((item) => (
             <Link href={item.href} key={item.href}>
-                <Button variant="ghost" className={cn("flex flex-col items-center h-auto w-full", pathname === item.href ? "text-primary" : "text-muted-foreground")}>
+                <Button variant="ghost" className={cn("flex flex-col items-center h-auto w-full", pathname.startsWith(item.href) ? "text-primary" : "text-muted-foreground")}>
                     {item.icon}
                     <span className="text-xs mt-1">{item.label}</span>
                 </Button>

@@ -8,3 +8,14 @@ export type Order = {
   price: number;
   status: OrderStatus;
 };
+
+export type TransactionType = 'Pickup' | 'Withdrawal' | 'Recharge' | 'Commission';
+
+export type Transaction = {
+  id: string;
+  date: string;
+  description: string;
+  type: TransactionType;
+  amount: number;
+  commission?: number;
+};
