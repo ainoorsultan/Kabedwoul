@@ -20,9 +20,6 @@ kabedwoul-live/
 ├── website/
 │   ├── index.html             ← THE ENTIRE LIVE WEBSITE (single file, see below)
 │   └── deploy_pages.py        ← deploy script for Cloudflare Pages
-├── ai/
-│   ├── ai-model.json          ← trained scrap photo-recognition model (9 categories)
-│   └── TRAINING_REPORT.md     ← how every AI/ML model was trained + test results
 ├── database/
 │   ├── README.md              ← migration order + database notes
 │   └── *.sql                  ← Supabase (PostgreSQL) schema & migrations
@@ -39,7 +36,7 @@ kabedwoul-live/
 | Hosting | Cloudflare Pages (free) | `kabedwoul.pages.dev`, push notifications via service worker |
 | Backend / DB | Supabase PostgreSQL + RPC functions | Row Level Security on every table; frontend only calls RPCs |
 | Auth | Email OTP (Brevo) | Seller, collector and payment verification; WhatsApp OTP planned |
-| AI | TensorFlow.js + MobileNet embeddings in browser | Photo → scrap category; price estimate; chatbot; fake-booking score |
+| AI | Rule-based systems in browser + SQL | Smart collector matching; fake-booking score; English+Hinglish chatbot; security limits |
 | Notifications | Web Push (VAPID) | Collector offer ringtone + push, admin/seller updates |
 
 There is **no separate backend server**. All business logic lives in
@@ -57,7 +54,7 @@ works on low-end phones. Inside it you will find, in order:
    My Bookings, More, Our Team (`#team`), Donate (`#donate`)
 4. Seller panel (OTP login), Collector panel (`#collector`), Admin panel (`#admin`, secret)
 5. Booking logic, Rapido-style collector offers + ringtone, push subscription
-6. AI features: photo recognition, price estimate, chatbot
+6. AI features: smart matching, fake-booking detection, chatbot, security
 7. Permission setup screen (notifications / location / camera / ringtone)
 
 > ⚠️ The live HTML is patched directly. Do **not** regenerate it from an
@@ -80,7 +77,7 @@ works on low-end phones. Inside it you will find, in order:
 
 ## Main user flows
 
-- **Seller:** Book Pickup → category/quantity (or AI photo) → address/date →
+- **Seller:** Book Pickup → category/quantity → address/date →
   Booking ID → collector arrives → weighing → payment OTP → paid.
 - **Collector:** OTP login → Aadhaar verification (admin-approved) →
   permission setup → ONLINE → offer rings (60s) → Accept → Call Seller →
@@ -112,6 +109,5 @@ transparency and backup; reuse requires written permission from the founder.
 
 
 ## 31 Dec 2026 UPDATE
-- AI photo recognition and AI price estimate were REMOVED from the live website for now (founder decision); `ai/ai-model.json` is kept for future use and is not served by the website. Chatbot no longer quotes rates/estimates.
 - Remaining live AI/systems (4): smart collector matching, fake-booking detection, English+Hinglish chatbot, security hardening.
 - My Environmental Impact dashboard added: Homepage carousel slide 5 + `#impact` page, real data only (KG/pickups/donations/friends), collector weight (KG) mandatory, Eco Hero certificate PDF. Backend: `database/impact.sql`.

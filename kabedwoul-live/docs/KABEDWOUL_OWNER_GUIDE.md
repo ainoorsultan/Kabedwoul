@@ -44,7 +44,7 @@ Plastic, Iron, Copper, Aluminium, Other Metals, Cardboard, Newspaper, Paper, E-w
 
 Team page website par hai: **https://kabedwoul.pages.dev/#team** (More tab mein sabse pehle "Meet Our Team" bhi hai).
 
-Visiting card par numbers: Mr. Ainoor [phone redacted], Mr. Yamin [phone redacted], Mr. Reyan [phone redacted]. Card ki file: `workspace/your_files/kabedwoul-visiting-card/` (PDF + front/back PNG). Print karwana ho toh: front-back, 300 GSM matte.
+Visiting card par numbers: Mr. Ainoor 7889658350, Mr. Yamin 8082335947, Mr. Reyan 6006900089. Card ki file: `workspace/your_files/kabedwoul-visiting-card/` (PDF + front/back PNG). Print karwana ho toh: front-back, 300 GSM matte.
 
 ---
 
@@ -57,7 +57,7 @@ Visiting card par numbers: Mr. Ainoor [phone redacted], Mr. Yamin [phone redacte
 - Apna domain (kabedwoul.in / .com) abhi nahi liya hai kyunki paisa nahi tha. Jab budget ho: .in takreeban ₹550–900/saal + GST, .com takreeban ₹1,300/saal + GST.
 
 ### Website ke hisse (tabs)
-- **Home** — quote carousel (Sheikh-ul-Alam RA, Amir Khusrau RA, Sadqa Jariya donation slide, Meet Our Team slide), bada Book a Pickup button, donation section.
+- **Home** — quote carousel (Sheikh-ul-Alam RA, Amir Khusrau RA, Sadqa Jariya donation slide, Meet Our Team slide, My Environmental Impact slide), bada Book a Pickup button, donation section.
 - **Book** — pickup booking form. Category tick, quantity, address, GPS pin (optional), date/slot.
 - **Track** — Booking ID se status dekhna, animated timeline, collector ka naam.
 - **My Bookings** — Seller login (email OTP), apni bookings, payment OTP, Eco Hero referral.
@@ -169,7 +169,7 @@ Database saaf karne ke baad (31 Dec 2026) sirf **2 Aadhaar-verified collectors**
 - **Project ref:** `gogulgiceihmansekotg`
 - **Project URL:** https://gogulgiceihmansekotg.supabase.co
 - **Database password:** Tumne setup ke time banaya tha. Woh kisi ko mat batao, chat mein kabhi mat bhejo. Bhool jao toh Supabase dashboard se reset hota hai.
-- **Tables (data ki almariyan):** profiles (seller/collector), bookings, booking items, payments, donations, collector Aadhaar, login OTPs, sessions, push subscriptions, app settings (rates wagera), inventory/resale/expenses.
+- **Tables (data ki almariyan):** profiles (seller/collector), bookings, booking items, payments, donations, collector Aadhaar, login OTPs, sessions, push subscriptions, app settings, inventory/resale/expenses.
 - **Security:** Database bahar se seedha nahi khulta. Website sirf tay-shuda functions (RPC) se baat karti hai. Aadhaar wali table poori band hai — sirf admin function se khulti hai.
 - **SQL files kahan hain:** `workspace/kabedwoul-supabase/` folder mein har feature ki .sql file hai (schema.sql, rpc.sql, panels.sql, aadhaar.sql, collector-offers.sql, donations.sql, persistent-login.sql, ai-ml.sql wagera). Naya feature lagana ho toh nayi SQL file Supabase dashboard ke SQL Editor mein chalti hai.
 - **Ek zaroori baat:** Jo access token Muse ko diya gaya tha, usse naya Supabase project nahi ban sakta (permission nahi hai). Isiliye MY MANZIMYOR ka alag database abhi pending hai — woh tumhe khud dashboard se free project banakar dena hoga jab chaho.
@@ -198,32 +198,27 @@ Database saaf karne ke baad (31 Dec 2026) sirf **2 Aadhaar-verified collectors**
 
 ---
 
-## 8. AI Models — kya-kya laga hai
+## 8. AI Systems — kya-kya laga hai
 
-Saare AI features **free** hain, koi paid API nahi hai. Training report yahan hai: `workspace/kabedwoul-ai/TRAINING_REPORT.md`
+Saare AI features **free** hain, koi paid API nahi hai. Kul **4 systems** live hain: smart collector matching, fake booking detection, AI chatbot (English + Hinglish) aur security.
 
-### 8.1 Photo pehchan + Price estimate — FILHAAL HATAYE GAYE (31 Dec 2026)
-- Founder ke kehne par **AI photo recognition** aur **AI price estimate** dono website se hata diye gaye hain, filhaal ke liye. Future mein behtar karke wapas lag sakte hain.
-- Chatbot ab rate/estimate ke number nahi deta — final amount collector ke inspection aur wazan (KG) ke baad tay hota hai.
-- Model file local rakhi hai, website ke saath deploy nahi hoti.
-
-### 8.2 Smart collector matching (pehle 8.3)
- Smart collector matching
+### 8.1 Smart collector matching
 - GPS pin wali booking sabse paas wale online verified collector ko pehle jaati hai (30 second head start), phir sabko.
 - Location na ho toh booking sabko ek saath jaati hai (purana system).
 - Booking kabhi kho nahi sakti — koi accept na kare toh pending rehti hai, tum admin se manually assign kar sakte ho.
 
-### 8.4 Fake booking detection
+### 8.2 Fake booking detection
 - Har booking par score banta hai: ek hi number se bohat bookings, ek hi address par cancels, ajeeb naam/address, fake number.
 - Score zyada ho toh Admin Panel mein **"⚠ Suspicious"** badge reason ke saath. Booking auto-cancel nahi hoti.
 
-### 8.5 AI Chatbot
+### 8.3 AI Chatbot
 - Website par neeche gol **💬 button** — "KABEDWOUL AI Assistant".
-- English + Hinglish dono samajhta hai: rates, booking, area, timing, payment, donation, collector job, salaam-dua, "kese ho" wagera.
+- English + Hinglish dono samajhta hai: booking, area, timing, payment, donation, collector job, salaam-dua, "kese ho" wagera.
+- Chatbot paiso ke number nahi deta — final amount collector ke inspection aur wazan (KG) ke baad tay hota hai.
 - Splash/loading page par chatbot nahi dikhta, sirf main interface par dikhta hai.
 - Sach baat: ye chatbot tay-shuda sawalon ke jawab deta hai, duniya ki har baat nahi samajh sakta. Jo na samjhe, woh customer ko Book a Pickup ki taraf bhej deta hai.
 
-### 8.6 Security (6th system)
+### 8.4 Security
 - OTP limit (15 min mein 3, din mein 10), admin lock (5 galat password = 15 min lock), booking flood rok (ek number se ghante mein max 5 bookings).
 - Database band, passwords/OTP encrypted, website HTTPS par.
 - **Live collector tracking abhi nahi lagaya** — tumne kaha tha "abhi nahi, agla". Jab bolo ge tab lagega.
@@ -259,7 +254,7 @@ Saare AI features **free** hain, koi paid API nahi hai. Training report yahan ha
 - Saari bookings/donations, waiting banner, manual assign
 - Collector banana, Aadhaar approve/reject
 - Resale, expenses, profit hisaab
-- AI rates badalna, suspicious booking badge
+- Suspicious booking badge (AI fake booking detection)
 - Secret entry (#admin), har baar password
 
 **Design:** Premium chinar theme — cream, forest green, amber. Playfair headings, girte hue chinar patte, glassy cards, har button modern premium (gradient + press effect).
@@ -276,8 +271,6 @@ Ye saari files Muse ke workspace mein hain. Jab bhi kaam karwana ho, ye naam bat
 | `workspace/kabedwoul-supabase/` | Backend ki saari SQL files, deploy script, logo, founder photo |
 | `workspace/kabedwoul-supabase/deploy_pages.py` | Website live karne ki command wali file |
 | `workspace/kabedwoul-supabase/kabedwoul-logo.jpg` | Asli KABEDWOUL logo (har jagah yehi use hota hai) |
-| `workspace/kabedwoul-supabase/ai-model.json` | Trained photo AI model (filhaal website se hataya gaya, local rakha hai) |
-| `workspace/kabedwoul-ai/TRAINING_REPORT.md` | AI training report (kitni photos, kitni accuracy) |
 | `workspace/kabedwoul-mission-yuva/APPLICATION_DRAFT.md` | Mission YUVA application ka draft |
 | `workspace/your_files/kabedwoul-project-report/` | Mission YUVA project report PDF (5 page) |
 | `workspace/your_files/kabedwoul-visiting-card/` | Visiting card PDF + front/back photo |
@@ -337,7 +330,7 @@ Isiliye: website mein koi bhi change ho, woh `kabedwoul-website.html` file mein 
 - Cloudflare Pages: Free
 - Supabase: Free
 - Brevo: Free (300 emails roz)
-- AI models: Free (phone/browser mein chalte hain)
+- AI systems: Free (koi paid API nahi hai)
 - Domain: nahi liya (pages.dev free link chal raha hai)
 
 ### Aage jab budget ho (tumhari marzi se hi)
@@ -407,12 +400,11 @@ Isiliye: website mein koi bhi change ho, woh `kabedwoul-website.html` file mein 
 **Hafte mein:**
 - Paisa hisaab dekho — resale, kharcha, profit admin mein daalo.
 - Instagram @kabedwoul par 2–3 post/reel daalo.
-- Customer feedback dekho, rates market se confirm karo.
+- Customer feedback dekho.
 
 **Mahine mein:**
 - Brevo email limit aur Supabase data size check karo.
 - Website file aur database ka backup lo.
-- Rates update karo agar market badla ho.
 
 ---
 
@@ -422,10 +414,9 @@ Isiliye: website mein koi bhi change ho, woh `kabedwoul-website.html` file mein 
 - Apna domain (kabedwoul.in)
 - Play Store app, phir App Store
 - Live collector tracking (map par collector dikhe)
-- Rates page (jab asli rates pakke ho jayein)
 - Company registration → Udyam → current account
 - Mission YUVA form submit + pitch taiyaari
-- AI model aur zyada photos par train karke accuracy badhana
+- Chatbot ko aur sawalon ke jawab sikhana (English + Hinglish)
 
 **Yaad rakho:** Ye company tumhari hai. Muse sirf madadgar hai — faisla hamesha tumhara hoga. Har account tumhare email par hai, har access tumhare paas hai. Is file ko sambhal kar rakho, aur jab bhi kuch samajh na aaye, ye file khol kar padh lo.
 
@@ -436,6 +427,6 @@ Isiliye: website mein koi bhi change ho, woh `kabedwoul-website.html` file mein 
 ---
 
 ## 31 Dec 2026 UPDATE
-- AI photo recognition + AI price estimate website se hataye gaye (filhaal). Baaki 4 systems live hain: smart matching, fake booking detection, chatbot (English+Hinglish), security.
+- 4 AI systems live hain: smart matching, fake booking detection, chatbot (English+Hinglish), security.
 - My Environmental Impact dashboard live hai: Homepage carousel ki 5th slide, #impact page, real data, collector weight KG zaroori.
 - GitHub repo ainoorsultan/Kabedwoul (kabedwoul-live) latest files se update kiya gaya.

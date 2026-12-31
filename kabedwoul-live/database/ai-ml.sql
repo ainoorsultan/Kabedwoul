@@ -14,26 +14,6 @@ create table if not exists public.admin_login_attempts(
 alter table public.admin_login_attempts enable row level security;
 revoke all on public.admin_login_attempts from anon, authenticated, public;
 
-insert into public.app_settings(key,value) values
-('indicative_rates','{"Plastic":[8,15],"Iron":[25,35],"Copper":[450,600],"Aluminium":[90,130],"Other Metals":[40,120],"Cardboard":[8,14],"Newspaper":[12,18],"Paper":[8,14],"E-waste":[20,80]}')
-on conflict(key) do nothing;
-
-create or replace function public.get_indicative_rates()
-returns jsonb language sql stable security definer set search_path=public as $$
-  select coalesce((select value::jsonb from app_settings where key='indicative_rates'),'{}'::jsonb);
-$$;
-grant execute on function public.get_indicative_rates() to anon, authenticated;
-
-create or replace function public.admin_set_rates(p_token text, p_rates jsonb)
-returns jsonb language plpgsql security definer set search_path=public,extensions as $$
-begin
-  perform _check_session(p_token,'admin');
-  if p_rates is null or jsonb_typeof(p_rates)<>'object' then raise exception 'Invalid rates'; end if;
-  insert into app_settings(key,value) values('indicative_rates',p_rates::text)
-  on conflict(key) do update set value=excluded.value;
-  return jsonb_build_object('saved',true,'rates',p_rates);
-end $$;
-grant execute on function public.admin_set_rates(text,jsonb) to anon, authenticated;
 
 create or replace function public.collector_update_location(p_token text,p_lat double precision,p_lng double precision)
 returns jsonb language plpgsql security definer set search_path=public,extensions as $$
@@ -56,7 +36,7 @@ returns double precision language sql immutable as $$
 $$;
 revoke all on function public._distance_km(double precision,double precision,double precision,double precision) from public,anon,authenticated;
 
--- admin_dashboard: add suspicious fields + rates
+-- admin_dashboard: add suspicious fields
 create or replace function public.admin_dashboard(p_token text)
 returns jsonb language plpgsql security definer set search_path=public,extensions as $$
 begin
@@ -72,7 +52,6 @@ begin
       'resale_total',(select coalesce(sum(total_amount),0) from resale_transactions),
       'resale_received',(select coalesce(sum(amount_received),0) from resale_transactions),
       'expenses_total',(select coalesce(sum(amount),0) from expenses)),
-    'indicative_rates', get_indicative_rates(),
     'bookings',(select coalesce(jsonb_agg(jsonb_build_object(
         'booking_id',b.booking_id,'status',b.status,'address',b.address,'area',b.area,
         'pickup_date',b.pickup_date,'pickup_slot',b.pickup_slot,'instructions',b.instructions,

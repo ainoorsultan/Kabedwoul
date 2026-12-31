@@ -23,7 +23,7 @@ the frontend only calls RPC functions.
 14. `offer-reminders.sql` — repeat push reminders (pg_cron)
 15. `persistent-login.sql` — 90-day seller/collector sessions, dual role
 16. `donations.sql` — Sadqa Jariya donation pickups
-17. `ai-ml.sql` — AI rates, fake-booking scoring, security limits
+17. `ai-ml.sql` — smart matching support, fake-booking scoring, security limits
 18. `verify.sql` / `reload.sql` — sanity checks / schema reload
 
 `cleanup-test*.sql` are one-off test-data cleanups — **do not run** on production.
@@ -36,6 +36,5 @@ the frontend only calls RPC functions.
 
 
 ## 31 Dec 2026 UPDATE
-- AI photo recognition and AI price estimate were REMOVED from the live website for now (founder decision); `ai/ai-model.json` is kept for future use and is not served by the website. Chatbot no longer quotes rates/estimates.
 - Remaining live AI/systems (4): smart collector matching, fake-booking detection, English+Hinglish chatbot, security hardening.
 - My Environmental Impact dashboard added: Homepage carousel slide 5 + `#impact` page, real data only (KG/pickups/donations/friends), collector weight (KG) mandatory, Eco Hero certificate PDF. Backend: `database/impact.sql`.
