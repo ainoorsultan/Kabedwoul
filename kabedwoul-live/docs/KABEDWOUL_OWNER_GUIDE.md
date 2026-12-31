@@ -58,7 +58,7 @@ Visiting card par numbers: Mr. Ainoor [phone redacted], Mr. Yamin [phone redacte
 
 ### Website ke hisse (tabs)
 - **Home** — quote carousel (Sheikh-ul-Alam RA, Amir Khusrau RA, Sadqa Jariya donation slide, Meet Our Team slide), bada Book a Pickup button, donation section.
-- **Book** — pickup booking form. Photo AI, category tick, quantity, price estimate, address, GPS pin (optional), date/slot.
+- **Book** — pickup booking form. Category tick, quantity, address, GPS pin (optional), date/slot.
 - **Track** — Booking ID se status dekhna, animated timeline, collector ka naam.
 - **My Bookings** — Seller login (email OTP), apni bookings, payment OTP, Eco Hero referral.
 - **More** — Meet Our Team (sabse pehle), How It Works, categories, trust, FAQ.
@@ -92,7 +92,6 @@ Website aur OTP emails **poori English** mein hain (customer ke liye). Chat mein
 - **Aadhaar verification** — collector ne Aadhaar number + photo bheja ho toh "View Aadhaar" → check karke **Approve / Reject**. Approve hue bina collector ko koi pickup nahi milega.
 - **Donation pickups** — donation bookings, status (Received → Pickup Scheduled → Collected → Delivered), donor ko call, collector assign.
 - **Paisa hisaab** — resale (scrap aage bechne ki kamai), expenses (kharcha), profit = resale − purchase cost − expenses.
-- **AI Price Estimate Rates** — category ke per-kg rates yahan se badlo. Abhi andaze wale rates lage hain; jab asli Srinagar market rates pata chalein, yahan set kar do.
 - **Suspicious bookings** — fake lagne wali booking par "⚠ Suspicious" badge reason ke saath (AI fake detection). Auto-cancel kabhi nahi hota, faisla tumhara.
 
 ### Admin safety
@@ -203,20 +202,13 @@ Database saaf karne ke baad (31 Dec 2026) sirf **2 Aadhaar-verified collectors**
 
 Saare AI features **free** hain, koi paid API nahi hai. Training report yahan hai: `workspace/kabedwoul-ai/TRAINING_REPORT.md`
 
-### 8.1 Photo pehchan (AI Scrap Recognition)
-- Book form mein **"📸 Upload scrap photo"** — customer scrap ki photo daale, AI category suggest karke khud tick kar deta hai, confidence % ke saath.
-- Model scrap ki **422 real photos** par trained hai (1,688 examples), fan/heater/fridge/TV jaisi cheezein E-waste pehchanta hai.
-- Test accuracy takreeban **83%** (top-2 suggestion mein 95%). Paper/Newspaper/Cardboard dikhne mein milte-julte hain, wahan galti ho sakti hai.
-- Isiliye likha aata hai: *"AI suggestion only — final confirmation after inspection."* Customer category badal sakta hai, collector ghar par final check karta hai.
-- Pehli baar photo daalne par model load hone mein 20–40 second lag sakte hain (internet chahiye). Dusri baar fast hota hai.
-- Model file: `workspace/kabedwoul-supabase/ai-model.json` (website ke saath live jati hai).
+### 8.1 Photo pehchan + Price estimate — FILHAAL HATAYE GAYE (31 Dec 2026)
+- Founder ke kehne par **AI photo recognition** aur **AI price estimate** dono website se hata diye gaye hain, filhaal ke liye. Future mein behtar karke wapas lag sakte hain.
+- Chatbot ab rate/estimate ke number nahi deta — final amount collector ke inspection aur wazan (KG) ke baad tay hota hai.
+- Model file local rakhi hai, website ke saath deploy nahi hoti.
 
-### 8.2 Price estimate
-- Category + quantity select karte hi andaze ka price range dikhta hai.
-- Saaf likha hota hai: *"not guaranteed, final after weighing"* — customer ko jhoothi ummeed nahi milti.
-- Rates Admin Panel → **"🤖 AI Price Estimate Rates"** se badlo. **Abhi andaze wale rates hain** — asli Srinagar rates pata chalte hi set kar do, estimate sahi ho jayega.
-
-### 8.3 Smart collector matching
+### 8.2 Smart collector matching (pehle 8.3)
+ Smart collector matching
 - GPS pin wali booking sabse paas wale online verified collector ko pehle jaati hai (30 second head start), phir sabko.
 - Location na ho toh booking sabko ek saath jaati hai (purana system).
 - Booking kabhi kho nahi sakti — koi accept na kare toh pending rehti hai, tum admin se manually assign kar sakte ho.
@@ -242,7 +234,7 @@ Saare AI features **free** hain, koi paid API nahi hai. Training report yahan ha
 
 **Customer ke liye:**
 - Book a Pickup form (9 categories, quantity, address, GPS pin, date/slot, referral code)
-- Photo AI category suggestion + price estimate
+- My Environmental Impact dashboard (Homepage carousel slide + #impact, real KG/pickups/donations/friends, Eco Hero certificate PDF)
 - Booking ID + Customer ID + email receipt
 - Track booking (animated timeline, collector ka naam)
 - Booking cancel
@@ -284,7 +276,7 @@ Ye saari files Muse ke workspace mein hain. Jab bhi kaam karwana ho, ye naam bat
 | `workspace/kabedwoul-supabase/` | Backend ki saari SQL files, deploy script, logo, founder photo |
 | `workspace/kabedwoul-supabase/deploy_pages.py` | Website live karne ki command wali file |
 | `workspace/kabedwoul-supabase/kabedwoul-logo.jpg` | Asli KABEDWOUL logo (har jagah yehi use hota hai) |
-| `workspace/kabedwoul-supabase/ai-model.json` | Trained photo AI model |
+| `workspace/kabedwoul-supabase/ai-model.json` | Trained photo AI model (filhaal website se hataya gaya, local rakha hai) |
 | `workspace/kabedwoul-ai/TRAINING_REPORT.md` | AI training report (kitni photos, kitni accuracy) |
 | `workspace/kabedwoul-mission-yuva/APPLICATION_DRAFT.md` | Mission YUVA application ka draft |
 | `workspace/your_files/kabedwoul-project-report/` | Mission YUVA project report PDF (5 page) |
@@ -439,3 +431,11 @@ Isiliye: website mein koi bhi change ho, woh `kabedwoul-website.html` file mein 
 
 *— KABEDWOUL Owner Guide, 31 December 2026*
 *Your Scrap. Our Pickup. A Cleaner Kashmir.*
+
+
+---
+
+## 31 Dec 2026 UPDATE
+- AI photo recognition + AI price estimate website se hataye gaye (filhaal). Baaki 4 systems live hain: smart matching, fake booking detection, chatbot (English+Hinglish), security.
+- My Environmental Impact dashboard live hai: Homepage carousel ki 5th slide, #impact page, real data, collector weight KG zaroori.
+- GitHub repo ainoorsultan/Kabedwoul (kabedwoul-live) latest files se update kiya gaya.

@@ -109,3 +109,9 @@ WhatsApp OTP, Play Store ($25 once), App Store ($99/year).
 
 © SULTAN SYNTRIX. All rights reserved. This code is published for
 transparency and backup; reuse requires written permission from the founder.
+
+
+## 31 Dec 2026 UPDATE
+- AI photo recognition and AI price estimate were REMOVED from the live website for now (founder decision); `ai/ai-model.json` is kept for future use and is not served by the website. Chatbot no longer quotes rates/estimates.
+- Remaining live AI/systems (4): smart collector matching, fake-booking detection, English+Hinglish chatbot, security hardening.
+- My Environmental Impact dashboard added: Homepage carousel slide 5 + `#impact` page, real data only (KG/pickups/donations/friends), collector weight (KG) mandatory, Eco Hero certificate PDF. Backend: `database/impact.sql`.

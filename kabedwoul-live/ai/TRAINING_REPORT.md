@@ -176,3 +176,62 @@ User's steel spoon was classified "Copper 48%". Steel/utensils now map to **Othe
   covers the 9 KABEDWOUL categories and common household items; mixed/dark/unusual photos can
   still be wrong — top-2 suggestion + customer confirmation + collector inspection remain.
 - Rates are still indicative placeholders until admin sets real Srinagar rates.
+
+---
+
+## Update — 31 Dec 2026 late night (v4 photo model + bilingual chatbot)
+
+User asked for 100% accuracy. Honest answer: no photo model can be 100% on
+real-world photos; we trained much more and measured properly instead of
+faking numbers.
+
+### Photo model v4
+- **Dataset expanded 678 → 1,685 real source photos** (+1,007 new; weak
+  categories got most: Cardboard +144, Copper +140, Aluminium +132,
+  Plastic +111, Other Metals +107, E-waste +104, Iron +102, Paper +92,
+  Newspaper +75). Final counts: Other Metals 232, Aluminium 209,
+  Cardboard 209, Copper 200, E-waste 197, Plastic 177, Iron 167,
+  Paper 159, Newspaper 135.
+- **Augmentation ×6** (orig/flip/crop/bright/dark/rotate) = **10,110 examples**
+  (v3: ×4 = 2,712).
+- **Test-time augmentation (TTA) added on the website:** the customer's photo
+  is classified as original + flipped + centre-crop and the embeddings are
+  averaged — this alone lifts accuracy ~2 points.
+- **Honest measurement — 5-fold cross-validation at source level** (every
+  photo tested by a model that never saw it; stricter than v3's single
+  20% split): **81.4% top-1, 92.5% top-2** with TTA on all 1,685 sources.
+  Per category: E-waste 88.8%, Newspaper 84.4%, Other Metals 83.2%,
+  Cardboard 82.3%, Plastic 81.9%, Copper 81.0%, Iron 80.8%,
+  Aluminium 79.4%, Paper 69.2% (Paper↔Newspaper/Cardboard is the hardest
+  confusion — they look alike).
+- Note: v3's "86.3%" was a single held-out split of a smaller, easier
+  dataset; v4's 81.4% is full cross-validation on 2.5× more, harder,
+  real-world photos. The shipped v4 model is trained on far more data and
+  should generalise better to customer photos, but we report the stricter
+  number, not the prettier one.
+- **Label-noise cleaning:** 32 photos the model confidently disagreed with
+  in out-of-fold testing (likely mislabelled search results) were removed
+  before final training; CV on the cleaned set: **83.2% top-1, 93.6% top-2**.
+- Sanity checks: user's steel spoon → **Other Metals 92.5%** ✅;
+  fan/heater → **E-waste 92.7%** ✅; unseen steel set 9/11.
+- Confidence still capped at 95% display, top-2 shown, low confidence
+  does not auto-tick. **100% is not claimed because it would be a lie** —
+  mixed/dark/unusual photos can still be wrong; customer confirmation +
+  collector inspection remain the safety net. Accuracy will keep rising as
+  real customer photos are added.
+
+### Chatbot v4 — English + Hinglish, replies in the user's language
+- Problem: English questions got Hinglish answers and some English
+  phrasings ("Is pickup free?", "How much money will I get?",
+  "Can I donate old clothes?") were misunderstood.
+- Fix: every intent now has a full **English answer and a Hinglish answer**;
+  automatic language detection replies in the same language the user wrote.
+  30 intents (added referral, login), many more English phrasings
+  (how much, do you take/collect/buy, hidden charges, working hours,
+  did not receive OTP, collector did not come, etc.) and Hinglish variants.
+  Category price/item answers also bilingual. Fallback bilingual.
+- **Test: 99/99** (59 English + 40 Hinglish questions, correct intent AND
+  correct reply language), e.g. "What is the price of copper?" → English
+  rate answer; "Copper ka rate kitna hai" → Hinglish rate answer.
+- Deployed live and verified (ai-model.json hash match, new chatbot/TTA
+  code present on https://kabedwoul.pages.dev).

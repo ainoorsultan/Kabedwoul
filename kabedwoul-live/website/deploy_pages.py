@@ -33,15 +33,12 @@ sw = (f"/* kabedwoul sw v{VER} */"
       "for(const c of cs){if('focus' in c){if(c.navigate)c.navigate(url);return c.focus();}}"
       "return clients.openWindow(url);}));});")
 logo = open(os.path.expanduser("~/workspace/kabedwoul-supabase/kabedwoul-logo.jpg"), "rb").read()
-ai_model_path = os.path.expanduser("~/workspace/kabedwoul-supabase/ai-model.json")
-ai_model = open(ai_model_path, "rb").read() if os.path.exists(ai_model_path) else b"{}"
 
 assets = {  # path: (bytes, contentType)
     "/index.html": (html.encode(), "text/html; charset=utf-8"),
     "/manifest.json": (manifest.encode(), "application/manifest+json"),
     "/sw.js": (sw.encode(), "application/javascript"),
     "/logo.jpg": (logo, "image/jpeg"),
-    "/ai-model.json": (ai_model, "application/json"),
 }
 
 def cf_hash(data, path):
